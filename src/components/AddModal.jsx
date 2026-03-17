@@ -6,6 +6,18 @@ import styles from './AddModal.module.css'
 
 const TABS = ['income', 'expense', 'loan']
 
+function formatRibuan(val) {
+  if (!val && val !== 0) return ''
+  const raw = val.toString().replace(/\./g, '')
+  const num = parseInt(raw)
+  if (isNaN(num)) return ''
+  return num.toLocaleString('id-ID')
+}
+
+function parseRibuan(val) {
+  return val.toString().replace(/\./g, '')
+}
+
 export default function AddModal({ open, onClose, defaultType = 'income' }) {
   const { addEntry, settings } = useFinance()
   const { t, lang } = useLang()
@@ -23,6 +35,11 @@ export default function AddModal({ open, onClose, defaultType = 'income' }) {
 
   const cats = type === 'income' ? INCOME_CATEGORIES : type === 'expense' ? EXPENSE_CATEGORIES : LOAN_CATEGORIES
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }))
+
+  const handleAmountChange = (key, val) => {
+    const raw = parseRibuan(val)
+    if (/^\d*$/.test(raw)) set(key, raw)
+  }
 
   const handleSubmit = () => {
     if (!form.desc?.trim()) return setError(lang === 'id' ? 'Keterangan wajib diisi' : 'Description is required')
@@ -74,7 +91,14 @@ export default function AddModal({ open, onClose, defaultType = 'income' }) {
           <div className={styles.row}>
             <div className={styles.field}>
               <label className={styles.label}>{t('amount')}</label>
-              <input className={styles.input} type="number" min="0" value={form.amount || ''} onChange={e => set('amount', e.target.value)} placeholder="0" />
+              <input
+                className={styles.input}
+                type="text"
+                inputMode="numeric"
+                value={formatRibuan(form.amount)}
+                onChange={e => handleAmountChange('amount', e.target.value)}
+                placeholder="0"
+              />
             </div>
             <div className={styles.field}>
               <label className={styles.label}>{t('currency')}</label>
@@ -118,11 +142,25 @@ export default function AddModal({ open, onClose, defaultType = 'income' }) {
               <div className={styles.row}>
                 <div className={styles.field}>
                   <label className={styles.label}>{t('totalDebt')}</label>
-                  <input className={styles.input} type="number" min="0" value={form.totalDebt || ''} onChange={e => set('totalDebt', e.target.value)} placeholder="0" />
+                  <input
+                    className={styles.input}
+                    type="text"
+                    inputMode="numeric"
+                    value={formatRibuan(form.totalDebt)}
+                    onChange={e => handleAmountChange('totalDebt', e.target.value)}
+                    placeholder="0"
+                  />
                 </div>
                 <div className={styles.field}>
                   <label className={styles.label}>{t('remainingDebt')}</label>
-                  <input className={styles.input} type="number" min="0" value={form.remainingDebt || ''} onChange={e => set('remainingDebt', e.target.value)} placeholder="0" />
+                  <input
+                    className={styles.input}
+                    type="text"
+                    inputMode="numeric"
+                    value={formatRibuan(form.remainingDebt)}
+                    onChange={e => handleAmountChange('remainingDebt', e.target.value)}
+                    placeholder="0"
+                  />
                 </div>
               </div>
               <div className={styles.field}>
