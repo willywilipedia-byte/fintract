@@ -1,0 +1,24 @@
+.page { display: flex; flex-direction: column; gap: 12px; }
+.alert { background: var(--amber-bg); border: 1px solid #fcd34d; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 12px; color: var(--amber); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+.card_green { border-left: 3px solid var(--green); }
+.card_red { border-left: 3px solid var(--red); }
+.card_amber { border-left: 3px solid var(--amber); }
+.card_blue { border-left: 3px solid var(--blue); }
+.cardLabel { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text3); margin-bottom: 4px; }
+.cardValue { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; }
+.val_green { color: var(--green); }
+.val_red { color: var(--red); }
+.val_amber { color: var(--amber); }
+.val_blue { color: var(--blue); }
+.cardSub { font-size: 9px; color: var(--text3); margin-top: 3px; }
+.chartCard { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+.chartWrap { height: 180px; margin-top: 10px; }
+.sectionHeader { display: flex; align-items: center; justify-content: space-between; }
+.sectionTitle { font-size: 13px; font-weight: 600; color: var(--text); }
+.addBtn { background: var(--blue); color: #fff; border-radius: var(--radius-sm); padding: 6px 12px; font-size: 12px; font-weight: 500; transition: 0.15s; }
+.addBtn:hover { background: #1d4ed8; }
+.list { display: flex; flex-direction: column; gap: 6px; }
+.empty { text-align: center; padding: 32px 16px; color: var(--text3); }
+.emptyIcon { font-size: 32px; margin-bottom: 8px; }

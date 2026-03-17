@@ -1,0 +1,42 @@
+.item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 11px 12px;
+  transition: 0.15s; position: relative;
+}
+.item:hover { border-color: var(--border2); box-shadow: var(--shadow); }
+.overdueItem { border-color: #fca5a5 !important; background: var(--red-bg); }
+.soonItem { border-color: #fcd34d !important; background: var(--amber-bg); }
+
+.icon { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.incomeIcon { background: var(--green-bg); }
+.expenseIcon { background: var(--red-bg); }
+.loanIcon { background: var(--amber-bg); }
+
+.info { flex: 1; min-width: 0; }
+.name { font-size: 13px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta { font-size: 11px; color: var(--text3); margin-top: 2px; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+
+.badge { font-size: 10px; font-weight: 500; padding: 1px 5px; border-radius: 4px; }
+.badgeFixed { background: var(--blue-bg); color: var(--blue); }
+.badgeVariable { background: var(--purple-bg); color: var(--purple); }
+
+.right { text-align: right; flex-shrink: 0; }
+.amount { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.incomeAmount { color: var(--green); }
+.expenseAmount { color: var(--red); }
+.loanAmount { color: var(--amber); }
+.cur { font-size: 10px; font-weight: 400; color: var(--text3); margin-left: 2px; }
+.due { font-size: 10px; margin-top: 3px; white-space: nowrap; }
+.dueOverdue { color: var(--red); }
+.dueSoon { color: var(--amber); }
+.dueNormal { color: var(--text3); }
+
+.delBtn {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  background: var(--red-bg); color: var(--red); font-size: 11px;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: 0.15s;
+}
+.item:hover .delBtn { opacity: 1; }
+.delBtn:hover { background: var(--red); color: #fff; }
